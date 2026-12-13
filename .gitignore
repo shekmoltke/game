@@ -1,0 +1,48 @@
+# ======================================================================
+# 破晓苍穹 · 2D Demo
+# 只提交「源码 + 构建脚本 + 构建资源」，成品 HTML 与历史产物一律忽略
+# ======================================================================
+
+# ---- 全局忽略 ----
+*
+!/.gitignore
+!/README.md
+!/01-策划案骨架.html
+!/02-数值验算表.csv
+!/skywing-2d/
+
+# ======================================================================
+# skywing-2d/：只放行构建必需文件
+# ======================================================================
+/skywing-2d/*
+!/skywing-2d/README.md
+!/skywing-2d/build.py
+!/skywing-2d/shell.html
+!/skywing-2d/package.json
+
+# 源模块（按 build.py 的 PARTS 顺序合并）
+!/skywing-2d/p1-config.js
+!/skywing-2d/p1b-audio.js
+!/skywing-2d/p2-engine.js
+!/skywing-2d/p2c-obstacles.js
+!/skywing-2d/p2b-render.js
+!/skywing-2d/p2d-art.js
+!/skywing-2d/p3-flow.js
+
+# 构建内嵌资源：菜单海报 + 10 张开场插画
+!/skywing-2d/menu-poster.webp
+!/skywing-2d/intro-*.webp
+
+# 构建内嵌资源：BGM（bgm-menu-2.mp3 未被 build.py 引用，不提交）
+!/skywing-2d/bgm-menu-1.mp3
+!/skywing-2d/bgm-battle-1.mp3
+!/skywing-2d/bgm-battle-2.mp3
+!/skywing-2d/bgm-battle-3.mp3
+!/skywing-2d/bgm-boss-1.mp3
+
+# 回归测试（bounce/corner 为边界行为测试，verify 为全量套件）
+!/skywing-2d/test-bounce.js
+!/skywing-2d/test-corner.js
+!/skywing-2d/verify.js
+!/skywing-2d/verify-layout.js
+!/skywing-2d/export-sprites.js

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>苍穹之翼 - 策划案骨架</title>
+<style>
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7f6f3;
+  --bg-tertiary: #f1efe8;
+  --text-primary: #2c2c2a;
+  --text-secondary: #5f5e5a;
+  --text-tertiary: #888780;
+  --border-color: #d3d1c7;
+  --border-light: #e8e6e0;
+  --blue: #378add;
+  --blue-bg: #e6f1fb;
+  --blue-dark: #0c447c;
+  --purple: #534ab7;
+  --purple-bg: #eeedfe;
+  --coral: #d85a30;
+  --coral-bg: #faece7;
+  --teal: #0f6e56;
+  --teal-bg: #e1f5ee;
+  --amber: #ba7517;
+  --amber-bg: #faeeda;
+  --green: #3b6d11;
+  --green-bg: #eaf3de;
+  --red: #a32d2d;
+  --red-bg: #fcebeb;
+  --gray-bg: #f1efe8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--bg-primary);
+  padding: 48px 56px;
+  min-height: 100vh;
+}
+header {
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--border-color);
+}
+h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.tagline {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  margin-bottom: 16px;
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.meta-item {
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+.meta-item .label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.meta-item .value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 40px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+h2 .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  flex-shrink: 0;
+}
+h2 .num.n1 { background: var(--blue); }
+h2 .num.n2 { background: var(--purple); }
+h2 .num.n3 { background: var(--coral); }
+h2 .num.n4 { background: var(--teal); }
+h2 .num.n5 { background: var(--amber); }
+h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+ul {
+  margin-left: 20px;
+  margin-bottom: 12px;
+}
+li {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+th {
+  background: var(--bg-secondary);
+  text-align: left;
+  padding: 8px 12px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--border-color);
+}
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+.loop-diagram {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.loop-step {
+  flex: 1;
+  text-align: center;
+  padding: 16px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  position: relative;
+}
+.loop-step .icon {
+  font-size: 20px;
+  margin-bottom: 6px;
+  display: block;
+}
+.loop-step .desc {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+.loop-arrow {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  font-size: 18px;
+}
+.section-card {
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.section-card h3 {
+  margin-top: 0;
+}
+.kw-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 12px 0;
+}
+.kw-card {
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+.kw-card .kw-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.kw-card .kw-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.level-table td:first-child {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.boss-row td {
+  background: var(--coral-bg);
+}
+.boss-row td:first-child {
+  border-left: 3px solid var(--coral);
+}
+.milestone-table td:nth-child(1) {
+  font-weight: 600;
+}
+.footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+  font-size: 12px;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>《苍穹之翼》策划案骨架</h1>
+  <p class="tagline">SkyWing | 3D ARCADE FLIGHT COMBAT | Unreal Engine 5 | v1.0</p>
+  <div class="meta-grid">
+    <div class="meta-item">
+      <div class="label">游戏类型</div>
+      <div class="value">3D 飞行射击</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">总关卡数</div>
+      <div class="value">10 关（含 5 Boss）</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">单局时长</div>
+      <div class="value">10~20 分钟/关</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">目标平台</div>
+      <div class="value">PC / PS5 / Xbox</div>
+    </div>
+  </div>
+</header>
+
+<h2><span class="num n1">1</span> 游戏概述</h2>
+<div class="section-card">
+  <h3>一句话定位</h3>
+  <p>一款以"击落 &rarr; 收集 &rarr; 成长 &rarr; 挑战"为核心节奏的街机风格 3D 空战射击游戏。玩家驾驶可升级的战斗机，在 10 个递进难度的关卡中击落敌机获取材料与经验，不断强化机体性能与武器系统，最终击败终极 Boss 通关。</p>
+  <h3>核心体验关键词</h3>
+  <div class="kw-grid">
+    <div class="kw-card" style="background:var(--blue-bg)">
+      <div class="kw-title" style="color:var(--blue-dark)">爽快感</div>
+      <div class="kw-desc">街机式飞行操控<br>低门槛高上限</div>
+    </div>
+    <div class="kw-card" style="background:var(--purple-bg)">
+      <div class="kw-title" style="color:#3c3489">成长感</div>
+      <div class="kw-desc">每关结束可见<br>数值提升与解锁</div>
+    </div>
+    <div class="kw-card" style="background:var(--coral-bg)">
+      <div class="kw-title" style="color:#712b13">挑战感</div>
+      <div class="kw-desc">难度阶梯递进<br>Boss 战高潮</div>
+    </div>
+    <div class="kw-card" style="background:var(--teal-bg)">
+      <div class="kw-title" style="color:#085041">收集感</div>
+      <div class="kw-desc">材料/经验/蓝图<br>多维收集驱动</div>
+    </div>
+  </div>
+  <h3>目标用户</h3>
+  <table>
+    <tr><th>用户层</th><th>占比</th><th>特征</th></tr>
+    <tr><td>核心用户</td><td>40%</td><td>皇牌空战/僚机计划粉丝，追求空战爽感</td></tr>
+    <tr><td>泛射击用户</td><td>35%</td><td>习惯 TPS/FPS，对飞行游戏好奇</td></tr>
+    <tr><td>休闲玩家</td><td>25%</td><td>被"升级+闯关"模式吸引</td></tr>
+  </table>
+</div>
+
+<h2><span class="num n2">2</span> 核心循环</h2>
+<div class="section-card">
+  <h3>六步核心循环</h3>
+  <div class="loop-diagram">
+    <div class="loop-step" style="background:var(--blue-bg);color:var(--blue-dark)">
+      进入关卡<div class="desc">Select Mission</div>
+    </div>
+    <div class="loop-arrow">&rarr;</div>
+    <div class="loop-step" style="background:var(--purple-bg);color:#3c3489">
+      空战战斗<div class="desc">Combat Loop</div>
+    </div>
+    <div class="loop-arrow">&rarr;</div>
+    <div class="loop-step" style="background:var(--coral-bg);color:#712b13">
+      击落敌机<div class="desc">Kill Enemies</div>
+    </div>
+    <div class="loop-arrow">&darr;</div>
+  </div>
+  <div class="loop-diagram">
+    <div class="loop-step" style="background:var(--green-bg);color:#27500a">
+      再次出击<div class="desc">Replay / Next</div>
+    </div>
+    <div class="loop-arrow">&larr;</div>
+    <div class="loop-step" style="background:var(--amber-bg);color:#633806">
+      机体强化<div class="desc">Upgrade Hangar</div>
+    </div>
+    <div class="loop-arrow">&larr;</div>
+    <div class="loop-step" style="background:var(--teal-bg);color:#085041">
+      结算奖励<div class="desc">EXP + Materials</div>
+    </div>
+    <div class="loop-arrow">&uarr;</div>
+  </div>
+  <h3>三层循环节奏</h3>
+  <ul>
+    <li><strong>微观循环（秒级）</strong>：索敌 &rarr; 机动 &rarr; 攻击 &rarr; 击落 &rarr; 掉落收集 &rarr; 屏幕反馈 &rarr; 循环</li>
+    <li><strong>中观循环（分钟级）</strong>：任务简报 &rarr; 波次推进（2~4 波递增） &rarr; 中场事件 &rarr; Boss/终波 &rarr; 结算评价</li>
+    <li><strong>宏观循环（小时级）</strong>：通关获材料 &rarr; 机库升级 &rarr; 解锁新机体/武器 &rarr; 选择下一关/重刷 &rarr; 挑战更高评价</li>
+  </ul>
+</div>
+
+<h2><span class="num n3">3</span> 数值框架（概要）</h2>
+<div class="section-card">
+  <h3>玩家基础属性</h3>
+  <table>
+    <tr><th>属性</th><th>初始值</th><th>满级值</th><th>成长方式</th></tr>
+    <tr><td>HP</td><td>100</td><td>180</td><td>引擎升级 +护盾</td></tr>
+    <tr><td>机枪伤害</td><td>5/发</td><td>28/发</td><td>机枪升级树 6 级</td></tr>
+    <tr><td>机枪射速</td><td>12发/秒</td><td>18发/秒</td><td>机枪升级树 6 级</td></tr>
+    <tr><td>导弹伤害</td><td>40</td><td>180</td><td>导弹升级树 6 级</td></tr>
+    <tr><td>导弹携带量</td><td>8</td><td>20</td><td>导弹升级树 6 级</td></tr>
+    <tr><td>最大速度</td><td>800 km/h</td><td>1150 km/h</td><td>引擎升级树 6 级</td></tr>
+    <tr><td>机动性</td><td>60&deg;/秒</td><td>100&deg;/秒</td><td>引擎升级树 6 级</td></tr>
+  </table>
+  <h3>材料体系（4 种）</h3>
+  <table>
+    <tr><th>材料</th><th>来源</th><th>用途</th></tr>
+    <tr><td>通用合金</td><td>所有敌机掉落</td><td>机枪/护盾升级</td></tr>
+    <tr><td>弹药晶体</td><td>中型敌机掉落</td><td>导弹/特殊武器升级</td></tr>
+    <tr><td>引擎核心</td><td>精英/Boss 掉落</td><td>引擎/机动性升级</td></tr>
+    <tr><td>数据芯片</td><td>隐藏箱/S 评价</td><td>解锁新机体/武器蓝图</td></tr>
+  </table>
+  <h3>满级总消耗 vs 首次通关产出</h3>
+  <table>
+    <tr><th>材料</th><th>满级需求</th><th>首次通关产出（10关中值）</th><th>缺口</th><th>预计重复轮数</th></tr>
+    <tr><td>合金</td><td>2600</td><td>~498</td><td>~2102</td><td rowspan="3" style="vertical-align:middle;text-align:center;font-weight:600;color:var(--coral)">约 4 轮</td></tr>
+    <tr><td>晶体</td><td>1330</td><td>~152</td><td>~1178</td></tr>
+    <tr><td>核心</td><td>385</td><td>~78</td><td>~308</td></tr>
+  </table>
+  <p style="font-size:12px;color:var(--text-tertiary)">设计意图：首次通关远不够满级，鼓励玩家重复游玩刷材料，驱动重复游玩时长。</p>
+  <h3>经验等级（10 级解锁链）</h3>
+  <table>
+    <tr><th>等级</th><th>累计经验</th><th>解锁内容</th></tr>
+    <tr><td>Lv1</td><td>0</td><td>初始机体（猎鹰MK-I）+ 机枪 + 导弹</td></tr>
+    <tr><td>Lv3</td><td>500</td><td>护盾模块解锁</td></tr>
+    <tr><td>Lv4</td><td>1000</td><td>散弹导弹解锁</td></tr>
+    <tr><td>Lv5</td><td>1800</td><td>新机体：猎鹰MK-II</td></tr>
+    <tr><td>Lv8</td><td>7500</td><td>新机体：苍鹰重战</td></tr>
+    <tr><td>Lv10</td><td>16000</td><td>终极机体：天穹战神</td></tr>
+  </table>
+</div>
+
+<h2><span class="num n4">4</span> 关卡结构（10 关）</h2>
+<div class="section-card">
+  <table class="level-table">
+    <tr><th style="width:5%">关</th><th style="width:12%">名称</th><th style="width:12%">任务类型</th><th style="width:14%">环境</th><th style="width:16%">新要素</th><th style="width:8%">时长</th><th style="width:12%">Boss</th><th style="width:21%">Boss HP / 阶段</th></tr>
+    <tr><td>1</td><td>初次升空</td><td>教学&middot;歼灭</td><td>晴空&middot;海洋</td><td>基本操作教学</td><td>5min</td><td>无</td><td>侦察机&times;5 + 轻型&times;3</td></tr>
+    <tr><td>2</td><td>暮色突袭</td><td>歼灭</td><td>黄昏&middot;海岸</td><td>导弹锁定教学</td><td>8min</td><td>无</td><td>侦察&times;4 + 轻型&times;6 + 中型&times;2</td></tr>
+    <tr class="boss-row"><td>3</td><td>峡谷穿越</td><td>突破+Boss</td><td>峡谷地形</td><td>地形规避</td><td>12min</td><td>炮艇机</td><td>800 HP / 2 阶段 / 弱点:引擎&times;1.5</td></tr>
+    <tr><td>4</td><td>钢铁要塞</td><td>摧毁地面</td><td>要塞&middot;山地</td><td>地面目标+防空炮</td><td>10min</td><td>无</td><td>炮台&times;8 + 轻型&times;4 + 中型&times;2</td></tr>
+    <tr class="boss-row"><td>5</td><td>雷暴交锋</td><td>歼灭+Boss</td><td>雷暴天气</td><td>天气系统</td><td>15min</td><td>重型战机</td><td>1500 HP / 3 阶段 / 弱点:散热口&times;2.0</td></tr>
+    <tr><td>6</td><td>轰炸拦截</td><td>拦截</td><td>夜空&middot;城市</td><td>时间压力</td><td>12min</td><td>无</td><td>轰炸机&times;4 + 护航&times;8</td></tr>
+    <tr class="boss-row"><td>7</td><td>暗夜猎杀</td><td>突袭+Boss</td><td>夜间&middot;雪原</td><td>隐形敌机</td><td>15min</td><td>隐形战机</td><td>800 HP / 2 阶段 / 弱点:现身点&times;3.0</td></tr>
+    <tr class="boss-row"><td>8</td><td>最终防线</td><td>大规模+Boss</td><td>日出&middot;云海</td><td>大规模混战</td><td>18min</td><td>空中堡垒</td><td>2500 HP / 3 阶段 / 4 弱点引擎</td></tr>
+    <tr><td>9</td><td>深入敌后</td><td>生存战</td><td>暴风&middot;深渊</td><td>限时+弹药补给</td><td>15min</td><td>无</td><td>持续高强度敌机涌入</td></tr>
+    <tr class="boss-row"><td>10</td><td>苍穹之巅</td><td>最终Boss</td><td>平流层</td><td>四阶段终极Boss</td><td>20min</td><td>终极要塞</td><td>4000 HP / 4 阶段 / 核心暴露&times;2.0</td></tr>
+  </table>
+  <h3>难度曲线设计原则</h3>
+  <ul>
+    <li><strong>关卡 1-2</strong>：低难度，纯教学与操作熟悉</li>
+    <li><strong>关卡 3-5</strong>：中等难度，逐步引入 Boss 与天气</li>
+    <li><strong>关卡 6-8</strong>：中高难度，时间压力与大规模战斗</li>
+    <li><strong>关卡 9-10</strong>：高难度，生存挑战与终极 Boss</li>
+  </ul>
+</div>
+
+<h2><span class="num n5">5</span> UE5 可行性（概要）</h2>
+<div class="section-card">
+  <table>
+    <tr><th style="width:20%">技术模块</th><th style="width:30%">UE5 方案</th><th style="width:12%">成熟度</th><th style="width:12%">风险</th><th style="width:26%">关键注意</th></tr>
+    <tr><td>飞行控制</td><td>Pawn + Movement Component</td><td>高</td><td style="color:var(--teal);font-weight:600">低</td><td>街机风格不需真实气动</td></tr>
+    <tr><td>武器弹道</td><td>Hitscan + Projectile</td><td>高</td><td style="color:var(--teal);font-weight:600">低</td><td>导弹同屏 &le;20 枚</td></tr>
+    <tr><td>敌机 AI</td><td>Behavior Tree + EQS</td><td>高</td><td style="color:var(--teal);font-weight:600">低</td><td>同屏 &le;20 架 AI</td></tr>
+    <tr><td>粒子特效</td><td>Niagara</td><td>高</td><td style="color:var(--amber);font-weight:600">中</td><td>对象池 + LOD + 同屏上限</td></tr>
+    <tr><td>地形环境</td><td>Landscape + Nanite</td><td>高</td><td style="color:var(--teal);font-weight:600">低</td><td>线性关卡用 Level Streaming</td></tr>
+    <tr><td>天气系统</td><td>Niagara + 后处理材质</td><td>中高</td><td style="color:var(--amber);font-weight:600">中</td><td>需自定义开发</td></tr>
+    <tr><td>Lumen 光照</td><td>Lumen GI</td><td>中高</td><td style="color:var(--amber);font-weight:600">中</td><td>Medium 质量 + 可降级</td></tr>
+    <tr><td>HUD / UI</td><td>UMG</td><td>高</td><td style="color:var(--teal);font-weight:600">低</td><td>简化信息密度</td></tr>
+    <tr><td>Boss 系统</td><td>Blueprint 状态机</td><td>高</td><td style="color:var(--teal);font-weight:600">低</td><td>多阶段 + 无敌帧</td></tr>
+  </table>
+  <p style="font-size:14px;font-weight:600;color:var(--teal)">结论：7 个低风险 + 2 个中风险 + 0 个高风险 = UE5 完全可行。预估开发周期约 30 周（7.5 个月）。</p>
+  <table class="milestone-table">
+    <tr><th style="width:15%">阶段</th><th style="width:55%">交付内容</th><th style="width:15%">周期</th><th style="width:15%">累计</th></tr>
+    <tr><td>M1 核心原型</td><td>飞行控制 + 武器 + 敌机AI + HUD</td><td>4 周</td><td>4 周</td></tr>
+    <tr><td>M2 战斗闭环</td><td>完整循环 + 升级系统 + 3 关可玩</td><td>6 周</td><td>10 周</td></tr>
+    <tr><td>M3 全量内容</td><td>10 关 + Boss + 天气</td><td>10 周</td><td>20 周</td></tr>
+    <tr><td>M4 优化打磨</td><td>性能 + 手感 + 音效 + UI</td><td>6 周</td><td>26 周</td></tr>
+    <tr><td>M5 测试发布</td><td>Bug 修复 + 平衡 + 发布</td><td>4 周</td><td>30 周</td></tr>
+  </table>
+</div>
+
+<h2>文档索引</h2>
+<table>
+  <tr><th style="width:30%">文件</th><th style="width:40%">内容</th><th style="width:30%">状态</th></tr>
+  <tr><td>苍穹之翼_空战游戏策划案_v1.0.md</td><td>完整策划案（含全部细节）</td><td style="color:var(--teal);font-weight:600">已完成</td></tr>
+  <tr><td>01-策划案骨架.html</td><td>本文件 - 策划案结构化概览</td><td style="color:var(--teal);font-weight:600">已完成</td></tr>
+  <tr><td>02-数值验算表.csv</td><td>全量数值数据表（升级/敌机/材料/验算）</td><td style="color:var(--teal);font-weight:600">已完成</td></tr>
+  <tr><td>3-可行性结论.html</td><td>UE5 可行性详细评估报告</td><td style="color:var(--teal);font-weight:600">已完成</td></tr>
+</table>
+
+<div class="footer">
+  《苍穹之翼》SkyWing | 策划案骨架 v1.0 | Unreal Engine 5 | 2026
+</div>
+
+</div>
+</body>
+</html>
